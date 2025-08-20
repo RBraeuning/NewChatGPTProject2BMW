@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Chat mit Ollama</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<header>
+    <h1>Personal Assistant</h1>
+    <select id="modelSelect">
+        <option value="gemma3:1b">Gemma 1B</option>
+        <option value="gpt-oss:20b">GPT-OSS 20B</option>
+    </select>
+</header>
+
+<div class="input-wrapper">
+    <input type="text" id="userInput" placeholder="Type here..." />
+    
+    <button id="send-button" class="image-button" type="button" onclick="sendMessage()" aria-label="Senden">
+    <img src="/static/images/send-icon.svg" alt="Senden" />
+  </button>
+
+</div>
+
+<body>
+    
+    <div class="chat-wrapper" id="chatWrapper" >
+        <div id="chatbox"></div>
+    </div>
+
+    <div class="header-overlay"></div>
+    
+    <script>
+        //document.getElementById("chatWrapper").style.display = "block";
+        async function sendMessage() {
+            const userInput = document.getElementById("userInput").value;
+            const model = document.getElementById("modelSelect").value;
+            if (!userInput) return;
+
+            // Zeige Eingabe im Chatverlauf
+            const chatbox = document.querySelector('.chat-wrapper');
+            
+            // Hier neu einfügen:
+            if (chatbox.style.display === "none" || chatbox.style.display === "") {
+                chatbox.style.display = "block";
+            }
+            
+            // Zeige User-Nachricht
+            chatbox.innerHTML += `<div class="user-message">${userInput}</div>`;
+            document.getElementById("userInput").value = "";
+
+            const response = await fetch('/ask', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ message: userInput, model: model})
+            });
+
+            const data = await response.json();
+let reply = data.response;
+
+    // Entferne führendes "A:" oder "Ollama:" aus der Antwort
+    reply = reply.replace(/^(A:|Ollama:)\s*/, '');
+
+    chatbox.innerHTML += `<p>${reply}</p>`;
+
+    document.getElementById("userInput").value = "";
+            chatbox.scrollTop = chatbox.scrollHeight;
+        }
+        
+    </script>
+</body>
+
+<script>
+    const input = document.getElementById('userInput');
+    const button = document.getElementById('send-button');
+
+    input.addEventListener("keypress", function (e) {
+        if (e.key === "Enter") {
+            e.preventDefault();
+            button.click();
+        }
+    });
+</script>
+</html>

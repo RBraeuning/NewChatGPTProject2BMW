@@ -1,0 +1,193 @@
+body {
+    background-image: url('/static/images/Background.png');
+    background-size: cover; /* Hintergrundbild deckt den ganzen Bereich ab */
+    background-position: center center; /* zentriert das Bild */
+    background-repeat: no-repeat; /* Bild wird nicht wiederholt */
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: #121212; /* darker background */
+    color: #f5f5f5; /* light text for dark bg */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 600px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    border-radius: 16px; /* smoother corners */
+    background: #1e1e1e; /* dark background for the box */
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5); /* deeper shadow */
+}
+
+.input-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px; /* Abstand zwischen Input & Button */
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 600px;
+    padding: 10 20px;
+    font-size: 16px;
+    background-color: #2a2a2a;
+    color: white;
+    border-radius: 15px; /* Ecken abrunden */
+}
+
+.input-wrapper input {
+    flex: 1;
+    padding: 10px 12px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    background-color: #2a2a2a;
+    color: white;
+}
+
+.input-wrapper button {
+    padding: 10px 16px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: none;
+    background-color: #2a2a2a;
+    color: white;
+    cursor: pointer;
+}
+
+.input-wrapper button:hover {
+    background-color: #2a2a2a;
+}
+
+select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    border: none;
+    border-radius: 12px;
+    background-color: #2a2a2a;
+    color: white;
+    font-size: 16px;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url('data:image/svg+xml;utf8,<svg fill="white" height="16" viewBox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 16px;
+    cursor: pointer;
+}
+
+header {
+    position:relative;
+    margin: 20px;
+    background-color: #2a2a2a;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 16px; /* abgerundete Ecken */
+    z-index: 1;
+
+}
+
+.header-overlay {
+  position: fixed;        /* Fixiert an der Bildschirmposition */
+  top: 0;                /* Ganz oben starten */
+  left: 0;
+  width: 100vw;          /* Volle Breite des Viewports */
+  
+  /* Höhe: Abstand vom oberen Rand bis Ende Header + etwas mehr unten */
+  height: calc( /* Header-Höhe + Abstand nach oben und unten */ 70px + 20px + 20px );
+  
+  background-color: rgba(42, 42, 42, 0.6); /* Schwarz mit 40% Transparenz */
+  z-index: 0;            /* Hinter Header-Text & Inhalt, aber vor Hintergrundbild */
+  pointer-events: none;  /* Klicks gehen durch */
+  border-radius: 0 0 16px 16px; /* Nur unten abrunden (optional) */
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: #f5f5f5;
+}
+
+header select {
+    width: 130px; /* kleiner */
+    font-size: 0.9rem;
+    padding: 6px 10px;
+}
+
+.image-button {
+  background: none;
+  border: none;
+  padding: 6px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.image-button img {
+  width: 22px; /* oder größer/kleiner je nach Bild */
+  height: 24px;
+  object-fit: contain;
+  transition: transform 0.2s ease;
+}
+
+.image-button:hover img {
+  transform: scale(1.3);
+}
+
+.chat-wrapper { 
+    height: 600px;          /* Beispielhöhe, kann je nach Wunsch angepasst werden */
+    max-height: 80%;
+    overflow-y: auto; 
+    display: none;
+  background-color: rgba(42, 42, 42, 0.6); /* Gleiche Farbe wie der Header-Overlay */
+  width: 1000px;
+  max-width: 80%;
+  border-radius: 16px;
+  padding: 20px;
+  margin: 20px auto; /* zentriert auf der Seite */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3); /* Optional: leichter Schatten für Tiefe */
+  color: rgb(255, 255, 255); /* Textfarbe, falls nötig */
+}
+
+.user-message {/* Einrückung nach Wunsch anpassen */
+    font-weight: bold;
+}
+
+.ai-response {
+    padding-left: 2em; 
+    background-color: rgba(23, 128, 49, 0.1); /* dunkler Hintergrund */
+    color: #ffffff; /* helle Textfarbe für die Antwort */
+    padding: 12px;
+    border-radius:12px;
+    margin-top: 5px;
+}
+
+.chat-wrapper::-webkit-scrollbar {
+  width: 8px; /* Breite des Scrollbalkens */
+}
+
+.chat-wrapper::-webkit-scrollbar-track {
+  background: #2a2a2a; /* Hintergrund des Scrollbereichs */
+  border-radius: 10px;
+}
+
+.chat-wrapper::-webkit-scrollbar-thumb {
+  background-color: rgb(23, 128, 49); /* Farbe des "Daumens" (der Scroll-Leiste) */
+  border-radius: 10px;
+  border: 2px solid rgb(23, 128, 49);
+}
